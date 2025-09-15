@@ -26,16 +26,24 @@ clean: ## Clean build artifacts
 	rm -rf bin/
 	go clean
 
-# Docker targets (will be implemented in later stages)
-docker-build: ## Build Docker image
-	@echo "Docker build will be implemented in Stage 3"
+# Docker targets
+docker-build: ## Build Docker image for development
+	docker-compose build
 
-docker-run: ## Run application in Docker
-	@echo "Docker run will be implemented in Stage 3"
+docker-run: ## Run application in Docker with hot reloading
+	docker-compose up
+
+docker-stop: ## Stop Docker containers
+	docker-compose down
+
+docker-clean: ## Clean up Docker containers and images
+	docker-compose down --rmi all --volumes --remove-orphans
 
 # Development targets
-dev: ## Start development server with hot reloading (requires air)
-	@echo "Development server will be implemented in Stage 3"
+dev: docker-run ## Start development server with hot reloading in Docker
+
+dev-local: ## Start development server locally (requires air)
+	air
 
 # Code quality
 lint: ## Run linting tools (will be implemented in Stage 5)

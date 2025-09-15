@@ -1,0 +1,43 @@
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+docs/
+
+# Docker
+Dockerfile*
+docker-compose*
+
+# Development
+.env*
+tmp/
+*.log
+build-errors.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Go
+bin/
+vendor/
+
+# Node.js (for future frontend tooling)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Testing
+coverage.out
+*.test
+
+# Temporary files
+*.tmp

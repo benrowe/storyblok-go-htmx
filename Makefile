@@ -32,6 +32,20 @@ test-cover-func: ## Show test coverage by function
 	go test -v -coverprofile=coverage.out ./...
 	go tool cover -func=coverage.out
 
+test-integration: ## Run integration tests
+	go test -v -tags=integration ./...
+
+test-short: ## Run tests in short mode (skip integration tests)
+	go test -short ./...
+
+bench: ## Run benchmarks
+	go test -bench=. -benchmem ./...
+
+bench-compare: ## Run benchmarks and compare with baseline
+	go test -bench=. -benchmem -count=10 ./... | tee benchmark.txt
+
+test-all: test test-race test-cover bench ## Run all tests and benchmarks
+
 # Clean build artifacts
 clean: ## Clean build artifacts
 	rm -rf bin/

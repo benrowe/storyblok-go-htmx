@@ -1,3 +1,7 @@
+// Package config provides configuration management for the Storyblok Go HTMX application.
+// It handles loading environment variables, validation, and type conversion for all
+// application settings including Storyblok API credentials, server configuration,
+// and feature flags.
 package config
 
 import (

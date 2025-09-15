@@ -53,7 +53,10 @@ node_modules/
 
 # Testing
 coverage.out
+coverage.html
 *.prof
+results.sarif
+.pre-commit-config.yaml.bak
 
 # Temporary files
 *.tmp
